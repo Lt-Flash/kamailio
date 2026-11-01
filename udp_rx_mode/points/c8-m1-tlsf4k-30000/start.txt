@@ -1,0 +1,2 @@
+procs=15 main=1693132
+cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 

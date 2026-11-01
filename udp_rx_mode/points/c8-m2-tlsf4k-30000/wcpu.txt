@@ -1,0 +1,10 @@
+rx=0 ticks=1125
+async=0 ticks=0
+async=1 ticks=607
+async=2 ticks=611
+async=3 ticks=608
+async=4 ticks=617
+async=5 ticks=625
+async=6 ticks=602
+async=7 ticks=595
+async=8 ticks=612

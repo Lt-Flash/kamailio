@@ -1,0 +1,5 @@
+pid=1693132 Rss:=11056 AnonHugePages:=0 ShmemPmdMapped:=0 Shared_Hugetlb:=0 Private_Hugetlb:=0 
+pid=1693139 Rss:=919804 AnonHugePages:=0 ShmemPmdMapped:=0 Shared_Hugetlb:=0 Private_Hugetlb:=0 
+pid=1693140 Rss:=3432 AnonHugePages:=0 ShmemPmdMapped:=0 Shared_Hugetlb:=0 Private_Hugetlb:=0 
+pid=1693142 Rss:=931044 AnonHugePages:=0 ShmemPmdMapped:=0 Shared_Hugetlb:=0 Private_Hugetlb:=0 
+AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 

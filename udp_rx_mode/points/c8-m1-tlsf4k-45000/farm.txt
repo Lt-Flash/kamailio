@@ -1,0 +1,3 @@
+instances=60 created=750000 ok=750000 failed=0 retrans=88270 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+instances=60 created=750000 ok=750000 failed=0 retrans=88839 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+instances=60 created=750000 ok=750000 failed=0 retrans=89686 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0

@@ -1,0 +1,6 @@
+RESULT tlsf4k-45000 cores=3.576 achieved=45000/s ok=2250000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.00 out/call=1.00 probe p50=299 p99=648 us
+  cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+  syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+  call graphs (n=0): 
+  futex callers (n=0): 
+  top: 

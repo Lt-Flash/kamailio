@@ -1,0 +1,1 @@
+pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0

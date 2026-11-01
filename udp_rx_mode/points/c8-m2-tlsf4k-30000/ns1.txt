@@ -1,0 +1,1 @@
+#kernel= UdpInDatagrams=817843800 UdpInErrors=10957057 UdpOutDatagrams=854322737 UdpRcvbufErrors=10957057 UdpSndbufErrors=17975 

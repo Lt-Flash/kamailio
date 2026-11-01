@@ -1,0 +1,32 @@
+{
+ "tag": "tlsf4k-45000",
+ "cores": 3.289,
+ "sipp_window1": [
+  "222:60 223:60 208:60 ",
+  "222:60 223:60 208:60 "
+ ],
+ "instances": 180,
+ "created": 2250000,
+ "ok": 2250000,
+ "failed": 0,
+ "retrans": 0,
+ "maxretrans_fail": 0,
+ "achieved_cps": 45000.0,
+ "rcvbuf_err": 0,
+ "sndbuf_err": 0,
+ "in_per_call": 2.0046666666666666,
+ "out_per_call": 1.003111111111111,
+ "probe_n": 3500,
+ "probe_p50_us": 312,
+ "probe_p99_us": 787,
+ "probe_out": "probe done: sent=3500 invite_timeouts=0 bye_timeouts=0",
+ "perf_kam_samples": 0,
+ "perf_all_samples": 0,
+ "perf_kam_cores": 0.0,
+ "share": {},
+ "top": [],
+ "cg_samples": 0,
+ "cg": {},
+ "fx_samples": 0,
+ "fx_top": []
+}

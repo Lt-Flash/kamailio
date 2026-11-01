@@ -1,0 +1,8 @@
+t=22s r0, d0
+t=27s r0, d0
+t=32s r0, d0
+t=38s r0, d0
+t=43s r0, d0
+t=48s r0, d0
+t=53s r0, d0
+t=58s r0, d0

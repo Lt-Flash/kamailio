@@ -1,0 +1,17 @@
+{
+	current: 59252
+	waiting: 59247
+	total: 1343657
+	total_local: 0
+	rpl_received: 0
+	rpl_generated: 1343657
+	rpl_sent: 1343657
+	6xx: 0
+	5xx: 0
+	4xx: 1343657
+	3xx: 0
+	2xx: 0
+	created: 1343657
+	freed: 1284405
+	delayed_free: 0
+}

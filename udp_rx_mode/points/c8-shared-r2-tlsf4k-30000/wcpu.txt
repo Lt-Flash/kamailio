@@ -1,0 +1,8 @@
+child=0 ticks=605
+child=1 ticks=606
+child=2 ticks=602
+child=3 ticks=594
+child=4 ticks=604
+child=5 ticks=596
+child=6 ticks=611
+child=7 ticks=608

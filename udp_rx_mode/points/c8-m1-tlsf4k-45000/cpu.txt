@@ -1,0 +1,1 @@
+cpu: 4.490 cores over 21.6 s | sipp at start [222:60 223:60 208:60 ] at end [222:60 223:60 208:60 ] | ctxsw=2196572

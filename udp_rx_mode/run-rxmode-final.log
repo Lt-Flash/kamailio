@@ -1,0 +1,704 @@
+[2026-11-01 20:02:42] ===== c8-shared (kam.cfg): tlsf, 250 calls/s per UAC, SUT 192.0.2.26, drivers 192.0.2.22 192.0.2.23 192.0.2.28 =====
+[2026-11-01 20:02:45] rates [30000 45000] arms [tlsf4k] load 50s per point, 250 cps per UAC
+[2026-11-01 20:02:45] SUT: build /opt/kamailio-udprx cfg /tmp/kambench/kam.cfg: version: kamailio 6.2.0-dev1 (x86_64/linux)  flags: USE_TCP, USE_TLS, USE_SCTP, TLS_HOOKS, USE_RAW_SOCKS, DISABLE_NAGLE, USE_MCAST, DNS_IP_HACK, SHM_MMAP, PKG_MALLOC, MEM_JOIN_FREE, Q_MALLOC, F_MALLOC, TLSF_MALLOC, USE_FUTEX, USE_DNS_CACHE, USE_DNS_FAILOVER, USE_NAPTR, USE_DST_BLOCKLIST, HAVE_RESOLV_RES, TLS_PTHREAD_MUTEX_SHARED udp_rx_mode on master 1458d627d4 (source tarball sha256 cd5a9198a0a08117f7d2edbdb451465f076ea69cd90aa29c4274ab7fcf2348e4), MEMDBG OFF built on driver-c Sun 01 Nov 2026 16:45:16 AEDT mpath="/opt/kamailio-udprx/lib/kamailio/modules/"
+THP always madvise [never] shmem always within_size advise [never] deny force
+6.12.111+deb13-amd64
+[2026-11-01 20:02:45] tuning apply:
+    driver-a enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+/tmp/kambench/tune.sh: line 25: echo: write error: Value too large for defined data type
+    driver-d bond0.20: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=33554432 wmem_default=33554432 rmem_max=33554432 wmem_max=33554432 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast ]
+[2026-11-01 20:02:46] === tlsf4k-30000: -x tlsf -X tlsf -m 4096 -M 32 | 120 UACs x 250 cps = 30000 cps, drivers 222=40 223=40 208=40 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1614010
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:02:49]     socket: rb33554432 tb33554432 
+    driver-a: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-b: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-d: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    cpu: 2.471 cores over 21.6 s | sipp at start [222:40 223:40 208:40 ] at end [222:40 223:40 208:40 ] | ctxsw=815654
+    workers: child=0 ticks=605 child=1 ticks=607 child=2 ticks=601 child=3 ticks=589 child=4 ticks=595 child=5 ticks=598 child=6 ticks=594 child=7 ticks=605 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 5s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+[2026-11-01 20:03:49] CI OVERLAP tlsf4k-30000 (9 procs at the end) - point marked
+    left=0 port5070=0
+    RESULT tlsf4k-30000 cores=2.471 achieved=30000/s ok=1500000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.01 out/call=1.00 probe p50=311 p99=1037 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:03:58] CI busy on the SUT (3 procs) - waiting
+[2026-11-01 20:07:30] === tlsf4k-45000: -x tlsf -X tlsf -m 4096 -M 32 | 180 UACs x 250 cps = 45000 cps, drivers 222=60 223=60 208=60 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1653569
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:07:33]     socket: rb33554432 tb33554432 
+    driver-a: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-b: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-d: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    cpu: 3.202 cores over 21.5 s | sipp at start [222:60 223:60 208:60 ] at end [222:60 223:60 208:60 ] | ctxsw=1018223
+    workers: child=0 ticks=773 child=1 ticks=774 child=2 ticks=774 child=3 ticks=766 child=4 ticks=766 child=5 ticks=779 child=6 ticks=779 child=7 ticks=780 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 10s, killed=0
+    driver-a: farm done after 4s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-45000 cores=3.202 achieved=45000/s ok=2250000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.00 out/call=1.00 probe p50=345 p99=874 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:08:42] === SUMMARY ===
+## Load and CPU
+
+| point | achieved calls/s | ok | failed | sipp retrans | SUT rcvbuf drops | datagrams in/out per call | cores (window 1) | probe INVITE p50 / p99 us |
+|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 30000 | 1500000 | 0 | 0 | 0 | 2.01 / 1.00 | 2.47 | 311 / 1037 |
+| tlsf4k-45000 | 45000 | 2250000 | 0 | 0 | 0 | 2.00 / 1.00 | 3.20 | 345 / 874 |
+
+## Where kamailio's CPU goes (perf cpu-clock 999 Hz for 15 s, % of kamailio samples)
+
+| point | kamailio cores (perf) | allocator | shm lock wrappers | pkg stats bookkeeping | kernel futex | kernel total |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Call graphs (cpu-clock, dwarf, 499 Hz for 4 s, % of kamailio samples)
+
+| point | samples | under any allocator (shm + pkg, incl. kernel) | under shm (alloc + lock + kernel) | of which leaf lock wrapper | leaf allocator | leaf kernel/libc | pkg allocator | timer process | timer in allocator |
+|---|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Locks: syscalls and context switches (10 s window)
+
+| point | futex/s | futex per call | sched_yield/s | context switches/s | per call | top futex callers (every call for 0.3 s, dwarf) |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | ? | ? | ? | ? | ? |  |
+| tlsf4k-45000 | ? | ? | ? | ? | ? |  |
+
+## Top symbols per point
+
+- **tlsf4k-30000**: 
+- **tlsf4k-45000**: 
+[2026-11-01 20:08:42] DONE
+[2026-11-01 20:08:42] cleanup: farm kill, SUT stop, host tuning restore
+driver-a: sipp left 0
+driver-b: sipp left 0
+driver-d: sipp left 0
+left=0 port5070=0
+    pages restored: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    driver-a enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-d bond0.20: rmem_default=212992 wmem_default=212992 rmem_max=67108864 wmem_max=67108864 netdev_max_backlog=16384 netdev_budget=300 txqueuelen=1000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=16777216 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+[2026-11-01 20:08:48] restored. sipp: 222:0 223:0 208:0 
+[2026-11-01 20:08:48] ===== c8-auto (kam-auto.cfg): tlsf, 250 calls/s per UAC, SUT 192.0.2.26, drivers 192.0.2.22 192.0.2.23 192.0.2.28 =====
+[2026-11-01 20:08:49] rates [30000 45000] arms [tlsf4k] load 50s per point, 250 cps per UAC
+[2026-11-01 20:08:50] SUT: build /opt/kamailio-udprx cfg /tmp/kambench/kam.cfg: version: kamailio 6.2.0-dev1 (x86_64/linux)  flags: USE_TCP, USE_TLS, USE_SCTP, TLS_HOOKS, USE_RAW_SOCKS, DISABLE_NAGLE, USE_MCAST, DNS_IP_HACK, SHM_MMAP, PKG_MALLOC, MEM_JOIN_FREE, Q_MALLOC, F_MALLOC, TLSF_MALLOC, USE_FUTEX, USE_DNS_CACHE, USE_DNS_FAILOVER, USE_NAPTR, USE_DST_BLOCKLIST, HAVE_RESOLV_RES, TLS_PTHREAD_MUTEX_SHARED udp_rx_mode on master 1458d627d4 (source tarball sha256 cd5a9198a0a08117f7d2edbdb451465f076ea69cd90aa29c4274ab7fcf2348e4), MEMDBG OFF built on driver-c Sun 01 Nov 2026 16:45:16 AEDT mpath="/opt/kamailio-udprx/lib/kamailio/modules/"
+THP always madvise [never] shmem always within_size advise [never] deny force
+6.12.111+deb13-amd64
+[2026-11-01 20:08:50] tuning apply:
+    driver-a enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+/tmp/kambench/tune.sh: line 25: echo: write error: Value too large for defined data type
+    driver-d bond0.20: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=33554432 wmem_default=33554432 rmem_max=33554432 wmem_max=33554432 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast ]
+[2026-11-01 20:08:51] === tlsf4k-30000: -x tlsf -X tlsf -m 4096 -M 32 | 120 UACs x 250 cps = 30000 cps, drivers 222=40 223=40 208=40 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1662331
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:08:54]     socket: rb33554432 tb33554432 
+    driver-a: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-b: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-d: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    cpu: 2.245 cores over 21.5 s | sipp at start [222:40 223:40 208:40 ] at end [222:40 223:40 208:40 ] | ctxsw=743141
+    workers: child=0 ticks=535 child=1 ticks=540 child=2 ticks=542 child=3 ticks=536 child=4 ticks=541 child=5 ticks=570 child=6 ticks=552 child=7 ticks=544 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 10s, killed=0
+    driver-a: farm done after 5s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-30000 cores=2.245 achieved=30000/s ok=1500000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.01 out/call=1.00 probe p50=322 p99=679 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:10:03] === tlsf4k-45000: -x tlsf -X tlsf -m 4096 -M 32 | 180 UACs x 250 cps = 45000 cps, drivers 222=60 223=60 208=60 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1668875
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:10:06]     socket: rb33554432 tb33554432 
+    driver-a: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-b: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-d: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    cpu: 3.289 cores over 21.6 s | sipp at start [222:60 223:60 208:60 ] at end [222:60 223:60 208:60 ] | ctxsw=963724
+    workers: child=0 ticks=788 child=1 ticks=803 child=2 ticks=819 child=3 ticks=791 child=4 ticks=789 child=5 ticks=807 child=6 ticks=774 child=7 ticks=777 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 10s, killed=0
+    driver-a: farm done after 5s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-45000 cores=3.289 achieved=45000/s ok=2250000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.00 out/call=1.00 probe p50=312 p99=787 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:11:15] === SUMMARY ===
+## Load and CPU
+
+| point | achieved calls/s | ok | failed | sipp retrans | SUT rcvbuf drops | datagrams in/out per call | cores (window 1) | probe INVITE p50 / p99 us |
+|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 30000 | 1500000 | 0 | 0 | 0 | 2.01 / 1.00 | 2.25 | 322 / 679 |
+| tlsf4k-45000 | 45000 | 2250000 | 0 | 0 | 0 | 2.00 / 1.00 | 3.29 | 312 / 787 |
+
+## Where kamailio's CPU goes (perf cpu-clock 999 Hz for 15 s, % of kamailio samples)
+
+| point | kamailio cores (perf) | allocator | shm lock wrappers | pkg stats bookkeeping | kernel futex | kernel total |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Call graphs (cpu-clock, dwarf, 499 Hz for 4 s, % of kamailio samples)
+
+| point | samples | under any allocator (shm + pkg, incl. kernel) | under shm (alloc + lock + kernel) | of which leaf lock wrapper | leaf allocator | leaf kernel/libc | pkg allocator | timer process | timer in allocator |
+|---|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Locks: syscalls and context switches (10 s window)
+
+| point | futex/s | futex per call | sched_yield/s | context switches/s | per call | top futex callers (every call for 0.3 s, dwarf) |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | ? | ? | ? | ? | ? |  |
+| tlsf4k-45000 | ? | ? | ? | ? | ? |  |
+
+## Top symbols per point
+
+- **tlsf4k-30000**: 
+- **tlsf4k-45000**: 
+[2026-11-01 20:11:15] DONE
+[2026-11-01 20:11:15] cleanup: farm kill, SUT stop, host tuning restore
+driver-a: sipp left 0
+driver-b: sipp left 0
+driver-d: sipp left 0
+left=0 port5070=0
+    pages restored: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    driver-a enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-d bond0.20: rmem_default=212992 wmem_default=212992 rmem_max=67108864 wmem_max=67108864 netdev_max_backlog=16384 netdev_budget=300 txqueuelen=1000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=16777216 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+[2026-11-01 20:11:21] restored. sipp: 222:0 223:0 208:0 
+[2026-11-01 20:11:21] ===== c8-hash (kam-hash.cfg): tlsf, 250 calls/s per UAC, SUT 192.0.2.26, drivers 192.0.2.22 192.0.2.23 192.0.2.28 =====
+[2026-11-01 20:11:22] rates [30000 45000] arms [tlsf4k] load 50s per point, 250 cps per UAC
+[2026-11-01 20:11:22] SUT: build /opt/kamailio-udprx cfg /tmp/kambench/kam.cfg: version: kamailio 6.2.0-dev1 (x86_64/linux)  flags: USE_TCP, USE_TLS, USE_SCTP, TLS_HOOKS, USE_RAW_SOCKS, DISABLE_NAGLE, USE_MCAST, DNS_IP_HACK, SHM_MMAP, PKG_MALLOC, MEM_JOIN_FREE, Q_MALLOC, F_MALLOC, TLSF_MALLOC, USE_FUTEX, USE_DNS_CACHE, USE_DNS_FAILOVER, USE_NAPTR, USE_DST_BLOCKLIST, HAVE_RESOLV_RES, TLS_PTHREAD_MUTEX_SHARED udp_rx_mode on master 1458d627d4 (source tarball sha256 cd5a9198a0a08117f7d2edbdb451465f076ea69cd90aa29c4274ab7fcf2348e4), MEMDBG OFF built on driver-c Sun 01 Nov 2026 16:45:16 AEDT mpath="/opt/kamailio-udprx/lib/kamailio/modules/"
+THP always madvise [never] shmem always within_size advise [never] deny force
+6.12.111+deb13-amd64
+[2026-11-01 20:11:22] tuning apply:
+    driver-a enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+/tmp/kambench/tune.sh: line 25: echo: write error: Value too large for defined data type
+    driver-d bond0.20: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=33554432 wmem_default=33554432 rmem_max=33554432 wmem_max=33554432 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast ]
+[2026-11-01 20:11:24] === tlsf4k-30000: -x tlsf -X tlsf -m 4096 -M 32 | 120 UACs x 250 cps = 30000 cps, drivers 222=40 223=40 208=40 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1677668
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:11:27]     socket: rb33554432 tb33554432 
+    driver-a: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-b: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-d: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    cpu: 2.086 cores over 21.6 s | sipp at start [222:40 223:40 208:40 ] at end [222:40 223:40 208:40 ] | ctxsw=665611
+    workers: child=0 ticks=579 child=1 ticks=385 child=2 ticks=544 child=3 ticks=526 child=4 ticks=453 child=5 ticks=469 child=6 ticks=687 child=7 ticks=397 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 5s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-30000 cores=2.086 achieved=30000/s ok=1500000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.01 out/call=1.00 probe p50=311 p99=765 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:12:35] === tlsf4k-45000: -x tlsf -X tlsf -m 4096 -M 32 | 180 UACs x 250 cps = 45000 cps, drivers 222=60 223=60 208=60 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1684295
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:12:38]     socket: rb33554432 tb33554432 
+    driver-a: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-b: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-d: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    cpu: 3.066 cores over 21.6 s | sipp at start [222:60 223:60 208:60 ] at end [222:60 223:60 208:60 ] | ctxsw=878515
+    workers: child=0 ticks=727 child=1 ticks=742 child=2 ticks=749 child=3 ticks=667 child=4 ticks=674 child=5 ticks=690 child=6 ticks=938 child=7 ticks=742 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 4s, killed=0
+    driver-b: farm done after 6s, killed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-45000 cores=3.066 achieved=45000/s ok=2250000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.00 out/call=1.00 probe p50=306 p99=1117 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:13:48] === SUMMARY ===
+## Load and CPU
+
+| point | achieved calls/s | ok | failed | sipp retrans | SUT rcvbuf drops | datagrams in/out per call | cores (window 1) | probe INVITE p50 / p99 us |
+|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 30000 | 1500000 | 0 | 0 | 0 | 2.01 / 1.00 | 2.09 | 311 / 765 |
+| tlsf4k-45000 | 45000 | 2250000 | 0 | 0 | 0 | 2.00 / 1.00 | 3.07 | 306 / 1117 |
+
+## Where kamailio's CPU goes (perf cpu-clock 999 Hz for 15 s, % of kamailio samples)
+
+| point | kamailio cores (perf) | allocator | shm lock wrappers | pkg stats bookkeeping | kernel futex | kernel total |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Call graphs (cpu-clock, dwarf, 499 Hz for 4 s, % of kamailio samples)
+
+| point | samples | under any allocator (shm + pkg, incl. kernel) | under shm (alloc + lock + kernel) | of which leaf lock wrapper | leaf allocator | leaf kernel/libc | pkg allocator | timer process | timer in allocator |
+|---|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Locks: syscalls and context switches (10 s window)
+
+| point | futex/s | futex per call | sched_yield/s | context switches/s | per call | top futex callers (every call for 0.3 s, dwarf) |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | ? | ? | ? | ? | ? |  |
+| tlsf4k-45000 | ? | ? | ? | ? | ? |  |
+
+## Top symbols per point
+
+- **tlsf4k-30000**: 
+- **tlsf4k-45000**: 
+[2026-11-01 20:13:48] DONE
+[2026-11-01 20:13:48] cleanup: farm kill, SUT stop, host tuning restore
+driver-a: sipp left 0
+driver-b: sipp left 0
+driver-d: sipp left 0
+left=0 port5070=0
+    pages restored: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    driver-a enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-d bond0.20: rmem_default=212992 wmem_default=212992 rmem_max=67108864 wmem_max=67108864 netdev_max_backlog=16384 netdev_budget=300 txqueuelen=1000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=16777216 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+[2026-11-01 20:13:53] restored. sipp: 222:0 223:0 208:0 
+[2026-11-01 20:13:53] ===== c8-m1 (kam-m1.cfg): tlsf, 250 calls/s per UAC, SUT 192.0.2.26, drivers 192.0.2.22 192.0.2.23 192.0.2.28 =====
+[2026-11-01 20:13:55] rates [30000 45000] arms [tlsf4k] load 50s per point, 250 cps per UAC
+[2026-11-01 20:13:55] SUT: build /opt/kamailio-udprx cfg /tmp/kambench/kam.cfg: version: kamailio 6.2.0-dev1 (x86_64/linux)  flags: USE_TCP, USE_TLS, USE_SCTP, TLS_HOOKS, USE_RAW_SOCKS, DISABLE_NAGLE, USE_MCAST, DNS_IP_HACK, SHM_MMAP, PKG_MALLOC, MEM_JOIN_FREE, Q_MALLOC, F_MALLOC, TLSF_MALLOC, USE_FUTEX, USE_DNS_CACHE, USE_DNS_FAILOVER, USE_NAPTR, USE_DST_BLOCKLIST, HAVE_RESOLV_RES, TLS_PTHREAD_MUTEX_SHARED udp_rx_mode on master 1458d627d4 (source tarball sha256 cd5a9198a0a08117f7d2edbdb451465f076ea69cd90aa29c4274ab7fcf2348e4), MEMDBG OFF built on driver-c Sun 01 Nov 2026 16:45:16 AEDT mpath="/opt/kamailio-udprx/lib/kamailio/modules/"
+THP always madvise [never] shmem always within_size advise [never] deny force
+6.12.111+deb13-amd64
+[2026-11-01 20:13:55] tuning apply:
+    driver-a enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+/tmp/kambench/tune.sh: line 25: echo: write error: Value too large for defined data type
+    driver-d bond0.20: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=33554432 wmem_default=33554432 rmem_max=33554432 wmem_max=33554432 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast ]
+[2026-11-01 20:13:56] === tlsf4k-30000: -x tlsf -X tlsf -m 4096 -M 32 | 120 UACs x 250 cps = 30000 cps, drivers 222=40 223=40 208=40 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=15 main=1693132
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:13:59]     socket: rb33554432 tb33554432 
+    driver-a: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-b: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-d: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    cpu: 3.079 cores over 21.5 s | sipp at start [222:40 223:40 208:40 ] at end [222:40 223:40 208:40 ] | ctxsw=1384686
+    workers: rx=0 ticks=1074 async=0 ticks=0 async=1 ticks=612 async=2 ticks=619 async=3 ticks=599 async=4 ticks=601 async=5 ticks=616 async=6 ticks=618 async=7 ticks=628 async=8 ticks=601 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 5s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-30000 cores=3.079 achieved=30000/s ok=1500000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.01 out/call=1.00 probe p50=371 p99=905 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:15:07] === tlsf4k-45000: -x tlsf -X tlsf -m 4096 -M 32 | 180 UACs x 250 cps = 45000 cps, drivers 222=60 223=60 208=60 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=15 main=1699775
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:15:10]     socket: rb33554432 tb33554432 
+    driver-a: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-b: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-d: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    cpu: 4.490 cores over 21.6 s | sipp at start [222:60 223:60 208:60 ] at end [222:60 223:60 208:60 ] | ctxsw=2196572
+    workers: rx=0 ticks=1561 async=0 ticks=0 async=1 ticks=885 async=2 ticks=867 async=3 ticks=900 async=4 ticks=899 async=5 ticks=859 async=6 ticks=873 async=7 ticks=870 async=8 ticks=892 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 4s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=88270 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=88839 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=89686 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-45000 cores=4.49 achieved=45000/s ok=2250000 failed=0 retrans=266795 rcvbuf_err=443810 in/call=1.93 out/call=1.16 probe p50=445 p99=6995 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:16:20] === SUMMARY ===
+## Load and CPU
+
+| point | achieved calls/s | ok | failed | sipp retrans | SUT rcvbuf drops | datagrams in/out per call | cores (window 1) | probe INVITE p50 / p99 us |
+|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 30000 | 1500000 | 0 | 0 | 0 | 2.01 / 1.00 | 3.08 | 371 / 905 |
+| tlsf4k-45000 | 45000 | 2250000 | 0 | 266795 | 443810 | 1.93 / 1.16 | 4.49 | 445 / 6995 |
+
+## Where kamailio's CPU goes (perf cpu-clock 999 Hz for 15 s, % of kamailio samples)
+
+| point | kamailio cores (perf) | allocator | shm lock wrappers | pkg stats bookkeeping | kernel futex | kernel total |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Call graphs (cpu-clock, dwarf, 499 Hz for 4 s, % of kamailio samples)
+
+| point | samples | under any allocator (shm + pkg, incl. kernel) | under shm (alloc + lock + kernel) | of which leaf lock wrapper | leaf allocator | leaf kernel/libc | pkg allocator | timer process | timer in allocator |
+|---|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Locks: syscalls and context switches (10 s window)
+
+| point | futex/s | futex per call | sched_yield/s | context switches/s | per call | top futex callers (every call for 0.3 s, dwarf) |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | ? | ? | ? | ? | ? |  |
+| tlsf4k-45000 | ? | ? | ? | ? | ? |  |
+
+## Top symbols per point
+
+- **tlsf4k-30000**: 
+- **tlsf4k-45000**: 
+[2026-11-01 20:16:20] DONE
+[2026-11-01 20:16:20] cleanup: farm kill, SUT stop, host tuning restore
+driver-a: sipp left 0
+driver-b: sipp left 0
+driver-d: sipp left 0
+left=0 port5070=0
+    pages restored: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    driver-a enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-d bond0.20: rmem_default=212992 wmem_default=212992 rmem_max=67108864 wmem_max=67108864 netdev_max_backlog=16384 netdev_budget=300 txqueuelen=1000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=16777216 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+[2026-11-01 20:16:25] restored. sipp: 222:0 223:0 208:0 
+[2026-11-01 20:16:25] ===== c8-m2 (kam-m2.cfg): tlsf, 250 calls/s per UAC, SUT 192.0.2.26, drivers 192.0.2.22 192.0.2.23 192.0.2.28 =====
+[2026-11-01 20:16:27] rates [30000 45000] arms [tlsf4k] load 50s per point, 250 cps per UAC
+[2026-11-01 20:16:27] SUT: build /opt/kamailio-udprx cfg /tmp/kambench/kam.cfg: version: kamailio 6.2.0-dev1 (x86_64/linux)  flags: USE_TCP, USE_TLS, USE_SCTP, TLS_HOOKS, USE_RAW_SOCKS, DISABLE_NAGLE, USE_MCAST, DNS_IP_HACK, SHM_MMAP, PKG_MALLOC, MEM_JOIN_FREE, Q_MALLOC, F_MALLOC, TLSF_MALLOC, USE_FUTEX, USE_DNS_CACHE, USE_DNS_FAILOVER, USE_NAPTR, USE_DST_BLOCKLIST, HAVE_RESOLV_RES, TLS_PTHREAD_MUTEX_SHARED udp_rx_mode on master 1458d627d4 (source tarball sha256 cd5a9198a0a08117f7d2edbdb451465f076ea69cd90aa29c4274ab7fcf2348e4), MEMDBG OFF built on driver-c Sun 01 Nov 2026 16:45:16 AEDT mpath="/opt/kamailio-udprx/lib/kamailio/modules/"
+THP always madvise [never] shmem always within_size advise [never] deny force
+6.12.111+deb13-amd64
+[2026-11-01 20:16:27] tuning apply:
+    driver-a enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+/tmp/kambench/tune.sh: line 25: echo: write error: Value too large for defined data type
+    driver-d bond0.20: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=33554432 wmem_default=33554432 rmem_max=33554432 wmem_max=33554432 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast ]
+[2026-11-01 20:16:28] === tlsf4k-30000: -x tlsf -X tlsf -m 4096 -M 32 | 120 UACs x 250 cps = 30000 cps, drivers 222=40 223=40 208=40 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=15 main=1708615
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:16:31]     socket: rb33554432 tb33554432 
+    driver-a: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-b: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-d: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    cpu: 3.083 cores over 21.5 s | sipp at start [222:40 223:40 208:40 ] at end [222:40 223:40 208:40 ] | ctxsw=1365762
+    workers: rx=0 ticks=1125 async=0 ticks=0 async=1 ticks=607 async=2 ticks=611 async=3 ticks=608 async=4 ticks=617 async=5 ticks=625 async=6 ticks=602 async=7 ticks=595 async=8 ticks=612 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 5s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-30000 cores=3.083 achieved=30000/s ok=1500000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.01 out/call=1.00 probe p50=415 p99=1461 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:17:39] === tlsf4k-45000: -x tlsf -X tlsf -m 4096 -M 32 | 180 UACs x 250 cps = 45000 cps, drivers 222=60 223=60 208=60 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=15 main=1715275
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:17:43]     socket: rb33554432 tb33554432 
+    driver-a: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-b: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-d: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    cpu: 4.349 cores over 21.5 s | sipp at start [222:60 223:60 208:60 ] at end [222:60 223:60 208:60 ] | ctxsw=2037518
+    workers: rx=0 ticks=1462 async=0 ticks=0 async=1 ticks=866 async=2 ticks=871 async=3 ticks=853 async=4 ticks=864 async=5 ticks=852 async=6 ticks=871 async=7 ticks=854 async=8 ticks=896 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 4s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=77891 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=78380 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=79048 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-45000 cores=4.349 achieved=45000/s ok=2250000 failed=0 retrans=235319 rcvbuf_err=391699 in/call=1.94 out/call=1.14 probe p50=482 p99=12574 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:18:52] === SUMMARY ===
+## Load and CPU
+
+| point | achieved calls/s | ok | failed | sipp retrans | SUT rcvbuf drops | datagrams in/out per call | cores (window 1) | probe INVITE p50 / p99 us |
+|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 30000 | 1500000 | 0 | 0 | 0 | 2.01 / 1.00 | 3.08 | 415 / 1461 |
+| tlsf4k-45000 | 45000 | 2250000 | 0 | 235319 | 391699 | 1.94 / 1.14 | 4.35 | 482 / 12574 |
+
+## Where kamailio's CPU goes (perf cpu-clock 999 Hz for 15 s, % of kamailio samples)
+
+| point | kamailio cores (perf) | allocator | shm lock wrappers | pkg stats bookkeeping | kernel futex | kernel total |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Call graphs (cpu-clock, dwarf, 499 Hz for 4 s, % of kamailio samples)
+
+| point | samples | under any allocator (shm + pkg, incl. kernel) | under shm (alloc + lock + kernel) | of which leaf lock wrapper | leaf allocator | leaf kernel/libc | pkg allocator | timer process | timer in allocator |
+|---|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Locks: syscalls and context switches (10 s window)
+
+| point | futex/s | futex per call | sched_yield/s | context switches/s | per call | top futex callers (every call for 0.3 s, dwarf) |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | ? | ? | ? | ? | ? |  |
+| tlsf4k-45000 | ? | ? | ? | ? | ? |  |
+
+## Top symbols per point
+
+- **tlsf4k-30000**: 
+- **tlsf4k-45000**: 
+[2026-11-01 20:18:52] DONE
+[2026-11-01 20:18:52] cleanup: farm kill, SUT stop, host tuning restore
+driver-a: sipp left 0
+driver-b: sipp left 0
+driver-d: sipp left 0
+left=0 port5070=0
+    pages restored: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    driver-a enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-d bond0.20: rmem_default=212992 wmem_default=212992 rmem_max=67108864 wmem_max=67108864 netdev_max_backlog=16384 netdev_budget=300 txqueuelen=1000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=16777216 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+[2026-11-01 20:18:57] restored. sipp: 222:0 223:0 208:0 
+[2026-11-01 20:18:57] RXMODE-DONE
+[2026-11-01 20:18:59] ===== c8-stock (kam.cfg on stock master 1458d627d4), drivers 222 223 208 =====
+[2026-11-01 20:19:01] rates [30000 45000] arms [tlsf4k] load 50s per point, 250 cps per UAC
+[2026-11-01 20:19:01] SUT: build /opt/kamailio-stock cfg /tmp/kambench/kam.cfg: version: kamailio 6.2.0-dev1 (x86_64/linux)  flags: USE_TCP, USE_TLS, USE_SCTP, TLS_HOOKS, USE_RAW_SOCKS, DISABLE_NAGLE, USE_MCAST, DNS_IP_HACK, SHM_MMAP, PKG_MALLOC, MEM_JOIN_FREE, Q_MALLOC, F_MALLOC, TLSF_MALLOC, USE_FUTEX, USE_DNS_CACHE, USE_DNS_FAILOVER, USE_NAPTR, USE_DST_BLOCKLIST, HAVE_RESOLV_RES, TLS_PTHREAD_MUTEX_SHARED stock kamailio master 1458d627d4 (control) (source tarball sha256 b6c34a07370438668670ff02af5f3a8d2d7aed53f1e3154ebcda0751e8f7dec8), MEMDBG OFF built on driver-c Sun 01 Nov 2026 20:03:30 AEDT mpath="/opt/kamailio-stock/lib/kamailio/modules/"
+THP always madvise [never] shmem always within_size advise [never] deny force
+6.12.111+deb13-amd64
+[2026-11-01 20:19:01] tuning apply:
+    driver-a enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+/tmp/kambench/tune.sh: line 25: echo: write error: Value too large for defined data type
+    driver-d bond0.20: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=33554432 wmem_default=33554432 rmem_max=33554432 wmem_max=33554432 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast ]
+[2026-11-01 20:19:02] === tlsf4k-30000: -x tlsf -X tlsf -m 4096 -M 32 | 120 UACs x 250 cps = 30000 cps, drivers 222=40 223=40 208=40 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1724213
+    cmdline: /opt/kamailio-stock/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:19:05]     socket: rb33554432 tb33554432 
+    driver-a: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-b: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-d: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    cpu: 2.508 cores over 21.6 s | sipp at start [222:40 223:40 208:40 ] at end [222:40 223:40 208:40 ] | ctxsw=984658
+    workers: child=0 ticks=625 child=1 ticks=617 child=2 ticks=620 child=3 ticks=608 child=4 ticks=614 child=5 ticks=612 child=6 ticks=600 child=7 ticks=613 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 5s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-30000 cores=2.508 achieved=30000/s ok=1500000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.01 out/call=1.00 probe p50=311 p99=638 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:20:14] === tlsf4k-45000: -x tlsf -X tlsf -m 4096 -M 32 | 180 UACs x 250 cps = 45000 cps, drivers 222=60 223=60 208=60 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1730794
+    cmdline: /opt/kamailio-stock/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:20:17]     socket: rb33554432 tb33554432 
+    driver-a: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-b: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    driver-d: launched 60 x 250 cps (=15000) x 12500 calls, sipp procs now 60
+    cpu: 3.576 cores over 21.6 s | sipp at start [222:60 223:60 208:60 ] at end [222:60 223:60 208:60 ] | ctxsw=1288613
+    workers: child=0 ticks=884 child=1 ticks=860 child=2 ticks=877 child=3 ticks=856 child=4 ticks=860 child=5 ticks=841 child=6 ticks=862 child=7 ticks=871 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 10s, killed=0
+    driver-a: farm done after 4s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=60 created=750000 ok=750000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-45000 cores=3.576 achieved=45000/s ok=2250000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.00 out/call=1.00 probe p50=299 p99=648 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:21:26] === SUMMARY ===
+## Load and CPU
+
+| point | achieved calls/s | ok | failed | sipp retrans | SUT rcvbuf drops | datagrams in/out per call | cores (window 1) | probe INVITE p50 / p99 us |
+|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 30000 | 1500000 | 0 | 0 | 0 | 2.01 / 1.00 | 2.51 | 311 / 638 |
+| tlsf4k-45000 | 45000 | 2250000 | 0 | 0 | 0 | 2.00 / 1.00 | 3.58 | 299 / 648 |
+
+## Where kamailio's CPU goes (perf cpu-clock 999 Hz for 15 s, % of kamailio samples)
+
+| point | kamailio cores (perf) | allocator | shm lock wrappers | pkg stats bookkeeping | kernel futex | kernel total |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Call graphs (cpu-clock, dwarf, 499 Hz for 4 s, % of kamailio samples)
+
+| point | samples | under any allocator (shm + pkg, incl. kernel) | under shm (alloc + lock + kernel) | of which leaf lock wrapper | leaf allocator | leaf kernel/libc | pkg allocator | timer process | timer in allocator |
+|---|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| tlsf4k-45000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Locks: syscalls and context switches (10 s window)
+
+| point | futex/s | futex per call | sched_yield/s | context switches/s | per call | top futex callers (every call for 0.3 s, dwarf) |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | ? | ? | ? | ? | ? |  |
+| tlsf4k-45000 | ? | ? | ? | ? | ? |  |
+
+## Top symbols per point
+
+- **tlsf4k-30000**: 
+- **tlsf4k-45000**: 
+[2026-11-01 20:21:26] DONE
+[2026-11-01 20:21:26] cleanup: farm kill, SUT stop, host tuning restore
+driver-a: sipp left 0
+driver-b: sipp left 0
+driver-d: sipp left 0
+left=0 port5070=0
+    pages restored: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    driver-a enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-d bond0.20: rmem_default=212992 wmem_default=212992 rmem_max=67108864 wmem_max=67108864 netdev_max_backlog=16384 netdev_budget=300 txqueuelen=1000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=16777216 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+[2026-11-01 20:21:31] restored. sipp: 222:0 223:0 208:0 
+[2026-11-01 20:21:31] STOCK-DONE
+[2026-11-01 20:21:40] ===== c8-shared-r2 (kam.cfg, rerun of the CI-marked 30k point) =====
+[2026-11-01 20:21:42] rates [30000] arms [tlsf4k] load 50s per point, 250 cps per UAC
+[2026-11-01 20:21:42] SUT: build /opt/kamailio-udprx cfg /tmp/kambench/kam.cfg: version: kamailio 6.2.0-dev1 (x86_64/linux)  flags: USE_TCP, USE_TLS, USE_SCTP, TLS_HOOKS, USE_RAW_SOCKS, DISABLE_NAGLE, USE_MCAST, DNS_IP_HACK, SHM_MMAP, PKG_MALLOC, MEM_JOIN_FREE, Q_MALLOC, F_MALLOC, TLSF_MALLOC, USE_FUTEX, USE_DNS_CACHE, USE_DNS_FAILOVER, USE_NAPTR, USE_DST_BLOCKLIST, HAVE_RESOLV_RES, TLS_PTHREAD_MUTEX_SHARED udp_rx_mode on master 1458d627d4 (source tarball sha256 cd5a9198a0a08117f7d2edbdb451465f076ea69cd90aa29c4274ab7fcf2348e4), MEMDBG OFF built on driver-c Sun 01 Nov 2026 16:45:16 AEDT mpath="/opt/kamailio-udprx/lib/kamailio/modules/"
+THP always madvise [never] shmem always within_size advise [never] deny force
+6.12.111+deb13-amd64
+[2026-11-01 20:21:42] tuning apply:
+    driver-a enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+/tmp/kambench/tune.sh: line 25: echo: write error: Value too large for defined data type
+    driver-d bond0.20: rmem_default=4194304 wmem_default=4194304 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=33554432 wmem_default=33554432 rmem_max=33554432 wmem_max=33554432 netdev_max_backlog=10000 netdev_budget=600 txqueuelen=10000 rps=0000 qdisc=[mq pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast pfifo_fast ]
+[2026-11-01 20:21:43] === tlsf4k-30000: -x tlsf -X tlsf -m 4096 -M 32 | 120 UACs x 250 cps = 30000 cps, drivers 222=40 223=40 208=40 , 12500 calls each ===
+    pages 4k: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    procs=13 main=1739659
+    cmdline: /opt/kamailio-udprx/sbin/kamailio -f /tmp/kambench/kam.cfg -DD -E -x tlsf -X tlsf -m 4096 -M 32 
+[2026-11-01 20:21:46]     socket: rb33554432 tb33554432 
+    driver-a: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-b: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    driver-d: launched 40 x 250 cps (=10000) x 12500 calls, sipp procs now 40
+    cpu: 2.476 cores over 21.6 s | sipp at start [222:40 223:40 208:40 ] at end [222:40 223:40 208:40 ] | ctxsw=858293
+    workers: child=0 ticks=605 child=1 ticks=606 child=2 ticks=602 child=3 ticks=594 child=4 ticks=604 child=5 ticks=596 child=6 ticks=611 child=7 ticks=608 
+    AnonHugePages:=36864 ShmemHugePages:=0 HugePages_Total:=0 HugePages_Free:=0 Hugetlb:=0 
+    driver-d: farm done after 9s, killed=0
+    driver-a: farm done after 5s, killed=0
+    driver-b: farm done after 7s, killed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    instances=40 created=500000 ok=500000 failed=0 retrans=0 maxretrans_fail=0 tcp_connect_fail=0 tcp_closed=0
+    left=0 port5070=0
+    RESULT tlsf4k-30000 cores=2.476 achieved=30000/s ok=1500000 failed=0 retrans=0 rcvbuf_err=0 in/call=2.01 out/call=1.00 probe p50=304 p99=691 us
+      cpu share (of kamailio samples=0, 0.00 cores): alloc 0.0% | shm wrapper 0.0% | alloc stats 0.0% | kernel futex 0.0% | kernel all 0.0%
+      syscalls: futex 0/s (0/call), sched_yield 0/s, context switches 0/s (0/call)
+      call graphs (n=0): 
+      futex callers (n=0): 
+      top: 
+[2026-11-01 20:22:55] === SUMMARY ===
+## Load and CPU
+
+| point | achieved calls/s | ok | failed | sipp retrans | SUT rcvbuf drops | datagrams in/out per call | cores (window 1) | probe INVITE p50 / p99 us |
+|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 30000 | 1500000 | 0 | 0 | 0 | 2.01 / 1.00 | 2.48 | 304 / 691 |
+
+## Where kamailio's CPU goes (perf cpu-clock 999 Hz for 15 s, % of kamailio samples)
+
+| point | kamailio cores (perf) | allocator | shm lock wrappers | pkg stats bookkeeping | kernel futex | kernel total |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Call graphs (cpu-clock, dwarf, 499 Hz for 4 s, % of kamailio samples)
+
+| point | samples | under any allocator (shm + pkg, incl. kernel) | under shm (alloc + lock + kernel) | of which leaf lock wrapper | leaf allocator | leaf kernel/libc | pkg allocator | timer process | timer in allocator |
+|---|---|---|---|---|---|---|---|---|---|
+| tlsf4k-30000 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## Locks: syscalls and context switches (10 s window)
+
+| point | futex/s | futex per call | sched_yield/s | context switches/s | per call | top futex callers (every call for 0.3 s, dwarf) |
+|---|---|---|---|---|---|---|
+| tlsf4k-30000 | ? | ? | ? | ? | ? |  |
+
+## Top symbols per point
+
+- **tlsf4k-30000**: 
+[2026-11-01 20:22:55] DONE
+[2026-11-01 20:22:55] cleanup: farm kill, SUT stop, host tuning restore
+driver-a: sipp left 0
+driver-b: sipp left 0
+driver-d: sipp left 0
+left=0 port5070=0
+    pages restored: enabled=never shmem=never nr_hugepages=0 overcommit=0 free=0
+    driver-a enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-b enp6s18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=8388608 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+    driver-d bond0.20: rmem_default=212992 wmem_default=212992 rmem_max=67108864 wmem_max=67108864 netdev_max_backlog=16384 netdev_budget=300 txqueuelen=1000 rps=00,00000000 qdisc=[noqueue ]
+    sut ens18: rmem_default=212992 wmem_default=212992 rmem_max=8388608 wmem_max=16777216 netdev_max_backlog=1000 netdev_budget=300 txqueuelen=1000 rps=0000 qdisc=[mq fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel fq_codel ]
+[2026-11-01 20:23:00] restored. sipp: 222:0 223:0 208:0 
+[2026-11-01 20:23:00] ALL-DONE

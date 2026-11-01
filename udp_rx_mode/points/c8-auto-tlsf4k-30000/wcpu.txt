@@ -1,0 +1,8 @@
+child=0 ticks=535
+child=1 ticks=540
+child=2 ticks=542
+child=3 ticks=536
+child=4 ticks=541
+child=5 ticks=570
+child=6 ticks=552
+child=7 ticks=544

@@ -1,0 +1,8 @@
+{
+	total: 4294967264
+	free: 2938508496
+	used: 1347962944
+	real_used: 1356458768
+	max_used: 1397547904
+	fragments: 8058
+}
